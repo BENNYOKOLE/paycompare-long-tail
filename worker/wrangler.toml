@@ -1,0 +1,8 @@
+# Paycompare Long Tail standalone Worker fallback.
+# Only needed if the Paycompare Global site is not on Cloudflare Pages.
+# Deploy with: npx wrangler deploy
+# Then set the secret with: npx wrangler secret put COINGECKO_API_KEY
+name = "paycompare-long-tail-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true

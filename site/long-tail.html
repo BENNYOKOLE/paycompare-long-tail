@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paycompare Long Tail: Pay a set amount with any Solana token</title>
+<meta name="description" content="Enter an amount in naira, dollars, pounds, euros, Kenyan shillings, South African rand or Ghana cedis, pick a Solana token you hold, and see the exact amount to send at the live CoinGecko price, with a plain language liquidity check and a Solana Pay link and QR code. By AIWEB3SIMPLIFIEDLAB.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="long-tail.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brandmark" href="index.html" aria-label="Paycompare Global home">
+      <span class="brandmark-icon" aria-hidden="true">P</span>
+      <span class="brandmark-text">Paycompare <span class="brandmark-sub">Global</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html" class="nav-link">Calculator</a>
+      <a href="long-tail.html" class="nav-link active" aria-current="page">Long Tail</a>
+      <a href="methodology.html" class="nav-link">Methodology</a>
+      <a href="index.html#about" class="nav-link">About</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="parent-pill" href="https://aiwebsimplified.com" target="_blank" rel="noopener">AIWEB3SIMPLIFIEDLAB</a>
+    </div>
+  </div>
+</header>
+
+<section class="lt-hero">
+  <div class="lt-hero-inner">
+    <p class="hero-eyebrow">Paycompare Long Tail</p>
+    <h1>Pay a set amount with <em>any</em> Solana token.</h1>
+    <p class="hero-sub">Enter the amount, in naira, dollars, pounds, euros, Kenyan shillings, South African rand or Ghana cedis, and the token you hold. We read the live
+    CoinGecko price, show the exact amount to send, warn you in plain language if the
+    token may be hard to cash out, and give you a Solana Pay link and QR code to share.</p>
+  </div>
+</section>
+
+<main class="lt-main">
+  <section class="lt-card" aria-labelledby="lt-form-heading">
+    <h2 id="lt-form-heading" class="sr-only">Get a quote</h2>
+
+    <label class="lt-label" for="lt-amount" id="lt-amount-label">Amount to pay, in naira</label>
+    <div class="lt-amount-row">
+      <div class="lt-amount-wrap">
+        <span class="lt-currency" id="lt-currency-symbol" aria-hidden="true">&#8358;</span>
+        <input id="lt-amount" type="text" inputmode="decimal" autocomplete="off"
+               placeholder="50,000" value="50,000" aria-describedby="lt-amount-hint">
+      </div>
+      <label class="sr-only" for="lt-currency">Pricing currency</label>
+      <select id="lt-currency" class="lt-currency-select" aria-label="Pricing currency">
+        <option value="ngn" selected>NGN &#8358;</option>
+        <option value="usd">USD $</option>
+        <option value="gbp">GBP &#163;</option>
+        <option value="eur">EUR &#8364;</option>
+        <option value="kes">KES KSh</option>
+        <option value="zar">ZAR R</option>
+        <option value="ghs">GHS GH&#8373;</option>
+      </select>
+    </div>
+    <p id="lt-amount-hint" class="lt-hint">The amount the receiver should get, in naira.</p>
+
+    <fieldset class="lt-fieldset">
+      <legend class="lt-label">Token you are paying with</legend>
+      <div id="lt-tokens" class="lt-tokens" role="radiogroup" aria-label="Choose a token"></div>
+      <label class="lt-label lt-label-small" for="lt-mint">Or paste any Solana token mint address</label>
+      <input id="lt-mint" type="text" autocomplete="off" spellcheck="false"
+             placeholder="Paste mint address, for example DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">
+      <p class="lt-hint">Token mint only, not a wallet address. Leave this empty if you picked a token above. Pasting a mint overrides the token buttons.</p>
+    </fieldset>
+
+    <button id="lt-quote-btn" class="lt-button" type="button">Get live quote</button>
+    <p id="lt-error" class="lt-error" role="alert" hidden></p>
+  </section>
+
+  <section id="lt-result" class="lt-card" aria-labelledby="lt-result-heading" hidden>
+    <div class="lt-result-head">
+      <h2 id="lt-result-heading">Your quote</h2>
+      <button id="lt-refresh" class="lt-button lt-button-quiet" type="button">Refresh price</button>
+    </div>
+
+    <p class="lt-send-line">Send exactly</p>
+    <p class="lt-send-amount"><span id="lt-token-amount"></span>
+      <span id="lt-token-symbol" class="lt-send-symbol"></span></p>
+    <p id="lt-working" class="lt-working"></p>
+    <p id="lt-price-line" class="lt-price-line"></p>
+
+    <div id="lt-signal" class="lt-signal" role="status">
+      <p class="lt-signal-title"><span id="lt-signal-dot" class="lt-dot" aria-hidden="true"></span>
+        <span id="lt-signal-heading"></span></p>
+      <p id="lt-signal-text" class="lt-signal-text"></p>
+      <p id="lt-signal-detail" class="lt-signal-detail"></p>
+    </div>
+
+    <label class="lt-label" for="lt-recipient">Receiver wallet address</label>
+    <input id="lt-recipient" type="text" autocomplete="off" spellcheck="false"
+           value="Fmb8iBBLDX2ikRURTiJf4E2XW8kreFeTidgMmbc7QqLQ"
+           placeholder="Paste the receiver's Solana wallet address">
+    <p class="lt-hint">A public wallet address only. Never enter a private key or seed phrase.
+    The payment link and QR code update as you type.</p>
+    <p id="lt-recipient-error" class="lt-error" role="alert" hidden></p>
+
+    <div id="lt-pay-block" hidden>
+      <label class="lt-label" for="lt-link">Solana Pay link</label>
+      <div class="lt-link-row">
+        <input id="lt-link" type="text" readonly>
+        <button id="lt-copy" class="lt-button" type="button">Copy link</button>
+      </div>
+      <p id="lt-copy-status" class="lt-hint" aria-live="polite"></p>
+      <div class="lt-qr-wrap">
+        <canvas id="lt-qr" width="264" height="264" role="img"
+                aria-label="QR code for the Solana Pay link"></canvas>
+        <p class="lt-hint">The receiver or payer can scan this with a Solana wallet.
+        The wallet shows the amount before anything is sent. Nothing moves until
+        the payer approves in their wallet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lt-card lt-about" aria-labelledby="lt-how-heading">
+    <h2 id="lt-how-heading">How this works</h2>
+    <ol class="lt-steps">
+      <li><strong>Live price.</strong> Prices come from the CoinGecko API at the moment
+      you ask, with the fetch time shown. If the price cannot be fetched, no quote is
+      shown. A price is never guessed.</li>
+      <li><strong>Exact amount.</strong> Your amount is divided by the live price in your
+      chosen currency (NGN, USD, GBP, EUR, KES, ZAR or GHS) and rounded to the token's own decimal places, so the amount works in a wallet.</li>
+      <li><strong>Liquidity check.</strong> We compare your payment size with the money
+      sitting in the token's Solana trading pools. Green means cashing out should be
+      straightforward. Amber means the receiver may get a little less than quoted.
+      Red means the pools are thin for a payment this size. It is a guide, not a guarantee.</li>
+      <li><strong>Payment link.</strong> The link and QR code follow the Solana Pay
+      standard. Paycompare never holds or moves your money. The wallet does the paying.</li>
+    </ol>
+    <p class="lt-attribution">Powered by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko API</a>.
+    Built by AIWEB3SIMPLIFIEDLAB as part of Paycompare Global.</p>
+  </section>
+</main>
+
+<footer class="lt-footer">
+  <p>Paycompare Global compares and quotes. It never holds or moves customer money.
+  This tool provides financial information, not financial advice.</p>
+</footer>
+
+<script src="qr.js"></script>
+<script src="long-tail.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+/* Paycompare Long Tail page styles.
+   Uses the Paycompare Global design tokens from styles.css:
+   navy #101C30 / #071A35, emerald #159B72 / #19B887, background #F7F9FC. */
+
+.lt-hero {
+  background: linear-gradient(120deg, var(--navy-dark), var(--navy) 60%, #0C2B4D);
+  color: #fff;
+}
+.lt-hero-inner { max-width: 1180px; margin: 0 auto; padding: 44px 20px 56px; }
+.lt-hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.12; margin: 0 0 14px; max-width: 22ch; }
+.lt-hero h1 em { color: var(--emerald-bright); font-style: normal; }
+.lt-hero .hero-sub { max-width: 62ch; margin: 0; color: #D7E3F2; }
+
+.lt-main {
+  max-width: 760px;
+  margin: -28px auto 0;
+  padding: 0 16px 48px;
+  display: grid;
+  gap: 20px;
+  position: relative;
+}
+
+.lt-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+.lt-card h2 { margin: 0 0 16px; font-size: 1.3rem; color: var(--navy); }
+
+.lt-label { display: block; font-weight: 700; color: var(--navy); margin: 18px 0 8px; }
+.lt-label:first-child { margin-top: 0; }
+.lt-label-small { font-weight: 600; font-size: 0.95rem; }
+.lt-hint { color: var(--muted); font-size: 0.9rem; margin: 6px 0 0; }
+
+.lt-amount-row { display: flex; gap: 10px; }
+.lt-amount-wrap { position: relative; flex: 1; min-width: 0; }
+.lt-currency-select {
+  font: inherit; font-weight: 700; color: var(--navy);
+  border: 1.5px solid var(--line); border-radius: 10px;
+  background: #fff; padding: 13px 10px; flex: none;
+}
+.lt-currency-select:focus { border-color: var(--emerald); }
+.lt-currency {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  font-weight: 800; color: var(--emerald); font-size: 1.2rem;
+}
+.lt-card input[type="text"] {
+  width: 100%;
+  font: inherit;
+  padding: 13px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+}
+/* Attribute selector matches the base field rule specificity, so this
+   left padding applies and digits start after the currency symbol. */
+.lt-amount-wrap input[type="text"] { padding-left: 40px; font-size: 1.25rem; font-weight: 700; }
+.lt-card input[type="text"]:focus { border-color: var(--emerald); }
+
+.lt-fieldset { border: 0; padding: 0; margin: 0; }
+.lt-fieldset legend { padding: 0; }
+
+.lt-tokens {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+}
+.lt-token {
+  display: flex; align-items: center; gap: 9px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  min-height: 52px;
+}
+.lt-token img { width: 28px; height: 28px; border-radius: 50%; flex: none; }
+.lt-token .lt-token-symbol { font-weight: 800; color: var(--navy); display: block; line-height: 1.1; }
+.lt-token .lt-token-name { font-size: 0.78rem; color: var(--muted); display: block; line-height: 1.15; }
+.lt-token[aria-checked="true"] {
+  border-color: var(--emerald);
+  background: #EAF7F1;
+  box-shadow: inset 0 0 0 1px var(--emerald);
+}
+.lt-token:hover { border-color: var(--emerald-bright); }
+
+.lt-button {
+  font: inherit;
+  font-weight: 700;
+  background: var(--emerald);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px 22px;
+  cursor: pointer;
+  margin-top: 22px;
+  width: 100%;
+  font-size: 1.05rem;
+}
+.lt-button:hover { background: var(--emerald-bright); }
+.lt-button:disabled { background: #9DB8AD; cursor: wait; }
+.lt-button-quiet {
+  width: auto; margin-top: 0; padding: 9px 16px; font-size: 0.92rem;
+  background: var(--bg); color: var(--navy); border: 1.5px solid var(--line);
+}
+.lt-button-quiet:hover { background: #EAF7F1; }
+
+.lt-error {
+  background: #FDECEA; border: 1px solid #F3C2BE; color: var(--error);
+  border-radius: 10px; padding: 12px 14px; margin: 16px 0 0; font-weight: 600;
+}
+
+.lt-result-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lt-result-head h2 { margin: 0; }
+.lt-send-line { color: var(--muted); font-weight: 600; margin: 18px 0 0; }
+.lt-send-amount {
+  font-size: clamp(1.7rem, 6vw, 2.5rem);
+  font-weight: 800; color: var(--navy);
+  margin: 2px 0 6px; word-break: break-all; line-height: 1.15;
+}
+.lt-send-symbol { color: var(--emerald); }
+.lt-working { margin: 0; color: var(--text); }
+.lt-price-line { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+.lt-signal { border-radius: 12px; padding: 16px; margin: 20px 0 4px; border: 1.5px solid; }
+.lt-signal-title { font-weight: 800; margin: 0 0 6px; display: flex; align-items: center; gap: 9px; }
+.lt-dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.lt-signal-text { margin: 0; }
+.lt-signal-detail { margin: 8px 0 0; font-size: 0.9rem; color: var(--muted); }
+.lt-signal-green { background: #EAF7F1; border-color: #A9DCC6; }
+.lt-signal-green .lt-dot { background: var(--emerald); }
+.lt-signal-green .lt-signal-title { color: #0C6B4C; }
+.lt-signal-amber { background: var(--warn-bg); border-color: var(--warn-line); }
+.lt-signal-amber .lt-dot { background: #D98E00; }
+.lt-signal-amber .lt-signal-title { color: #8A5A00; }
+.lt-signal-red { background: #FDECEA; border-color: #F3C2BE; }
+.lt-signal-red .lt-dot { background: var(--error); }
+.lt-signal-red .lt-signal-title { color: var(--error); }
+
+.lt-link-row { display: flex; gap: 10px; }
+.lt-link-row input { flex: 1; min-width: 0; font-size: 0.88rem; }
+.lt-link-row .lt-button { width: auto; margin-top: 0; flex: none; padding: 12px 18px; }
+
+.lt-qr-wrap { text-align: center; margin-top: 20px; }
+.lt-qr-wrap canvas {
+  width: 264px; height: 264px; max-width: 100%;
+  border: 1px solid var(--line); border-radius: 12px; background: #fff;
+}
+.lt-qr-wrap .lt-hint { max-width: 44ch; margin-left: auto; margin-right: auto; }
+
+.lt-steps { margin: 0; padding-left: 22px; display: grid; gap: 12px; }
+.lt-attribution { margin: 18px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+.lt-footer {
+  max-width: 760px; margin: 0 auto; padding: 0 16px 40px;
+  color: var(--muted); font-size: 0.9rem; text-align: center;
+}
+
+@media (max-width: 560px) {
+  .lt-card { padding: 18px; }
+  .lt-hero-inner { padding: 34px 16px 48px; }
+  .lt-link-row { flex-direction: column; }
+  .lt-link-row .lt-button { width: 100%; }
+  .main-nav { display: none; }
+}
